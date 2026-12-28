@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>TI field playground | PINT Lab</title>
+<meta name="description" content="An interactive 3D head for learning how temporal interference (TI) stimulation works. Place electrodes, see the fields, and watch the beating at a movable probe. For learning, not for planning stimulation.">
+<meta property="og:title" content="TI field playground"><meta property="og:description" content="An interactive 3D head for learning how temporal interference (TI) stimulation works. Place electrodes, see the fields, and watch the beating at a movable probe. For learning, not for planning stimulation."><meta property="og:type" content="website"><meta property="og:url" content="https://pint-lab.github.io/ti-playground/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15131c);--ink:light-dark(#1d1930,#efecf7);--soft:light-dark(#5b5670,#b0aac4);--stage:light-dark(#e4dff0,#231f31);--line:light-dark(#cfc9de,#3d3751);--one:light-dark(#0067a3,#5cb8ee);--two:light-dark(#bd4a00,#ff9550);--fill:light-dark(#f4f1fa,#1e1a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{padding:18px 20px 14px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;max-width:1500px;margin:auto}
+h1{font-size:32px;line-height:1.05;margin:0;font-weight:700}
+header p{margin:0;color:var(--soft)}
+h2{font-size:17px;margin:0 0 8px;font-weight:700}
+main{display:grid;grid-template:auto 1fr/minmax(0,1fr) 360px;max-width:1500px;margin:auto}
+#stage{position:relative;background:var(--stage);height:min(66vh,680px);min-height:430px;touch-action:none;overflow:hidden}
+#stage canvas{display:block;outline:0}#stage canvas.kb:focus{outline:3px solid var(--one);outline-offset:-3px}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:600;padding:20px}
+.tag{position:absolute;left:0;top:0;pointer-events:none;font-size:15px;font-weight:700;color:var(--soft)}
+.spot{position:absolute;left:0;top:0;pointer-events:none;font-size:14px;font-weight:700;color:#fff;background:#1d1930;border-radius:6px;padding:0 6px;margin:-26px 0 0 9px}.spot::before{content:"";position:absolute;left:-18px;top:17px;width:18px;height:18px;border:3px solid #fff;outline:2px solid #1d1930;border-radius:50%}
+#lesson{background:var(--ink);color:var(--bg);padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:center}#lesson>div:first-child{flex:1 1 420px;max-width:900px}#lesson h2{font-size:20px;margin:0 0 4px}#lesson p{margin:0;max-width:85ch}#lesson .pre{align-items:center}#lstep{font-size:14px;font-weight:600}#lprof{margin-top:10px;max-width:640px;font-size:14px}#lprof svg{display:block;width:100%;height:108px;background:color-mix(in srgb,currentColor 9%,transparent);border-radius:6px;margin:4px 0}#lprof div{display:flex;flex-wrap:wrap;gap:2px 18px}#lprof div:last-child{justify-content:space-between}#lprof b{font-weight:500}#lprof span::before{content:"";display:inline-block;width:16px;height:4px;border-radius:2px;background:var(--k);margin-right:6px;vertical-align:middle}
+.mark{position:absolute;left:0;top:0;pointer-events:none;font-size:14px;font-weight:700;color:#1d1930;background:#ffffffd9;border-radius:6px;padding:0 6px;margin:-11px 0 0 14px;white-space:nowrap}.mark::before{content:"";position:absolute;left:-24px;top:1px;width:20px;height:20px;border:3px dashed #1d1930;border-radius:50%}.mark.now{background:#1d1930;color:#fff}.mark.now::before{border:3px solid #fff;outline:3px solid #1d1930}
+#lbars{margin-top:10px;max-width:520px;font-size:15px}#lbars>div{display:grid;grid-template-columns:60px 1fr 80px;gap:10px;align-items:center}#lbars p{margin:0 0 4px}#lbars i{height:12px;border-radius:3px;background:color-mix(in srgb,currentColor 18%,transparent)}#lbars b{display:block;height:100%;border-radius:3px;background:color-mix(in srgb,currentColor 55%,transparent)}#lbars .top{font-weight:700}#lbars .top b{background:#5ec962}
+.hip{position:absolute;left:0;top:0;pointer-events:none;font-size:13px;font-weight:700;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;margin:-10px 0 0 9px}.hip b{position:relative}.hip::before{content:"";position:absolute;left:-13px;top:6px;width:9px;height:9px;border-radius:50%;background:#fff;outline:2px solid #1d1930}
+#lesson button{background:none;color:inherit;border-color:currentColor}#lesson #next{background:var(--bg);color:var(--ink)}#lesson button:disabled{opacity:.4;cursor:default}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:1px 8px;border-radius:6px;font-size:14px;font-weight:600;transform:translate(-50%,-150%);display:none}
+.over{position:absolute;left:14px;right:14px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.over>*{pointer-events:auto}
+#bar{position:absolute;right:14px;bottom:14px;width:min(230px,60%);font-size:14px;font-weight:500;pointer-events:none}
+#bar i{display:block;height:12px;border-radius:3px;background:linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725);margin:3px 0}
+#bar div{display:flex;justify-content:space-between}
+aside{padding:18px 20px;display:grid;gap:20px;align-content:start;grid-row:span 2}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:0 12px;min-height:38px;border-radius:7px}
+button{font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:4px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--one);outline-offset:2px}
+.pair{border-top:4px solid var(--c);padding-top:10px}
+.pair+.pair{margin-top:18px}
+.pair h3{margin:0 0 8px;font-size:16px;color:var(--c)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:14px;color:var(--soft);font-weight:500}
+label b{color:var(--ink);float:right;font-weight:600;font-variant-numeric:tabular-nums}
+select{font:inherit;font-weight:600;width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 8px}
+select.on{border-color:var(--c);background:var(--fill)}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--c,var(--ink));display:block}
+.check{display:flex;gap:8px;align-items:center;min-height:44px;color:var(--ink)}
+.check input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+.num{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;margin-top:8px;font-size:14px;color:var(--soft)}.num input[type=range]{grid-column:span 2}
+.num input[type=number]{font:inherit;font-size:16px;font-weight:600;width:88px;min-height:40px;text-align:right;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 6px;margin-right:6px}
+.pre{display:flex;flex-wrap:wrap;gap:8px}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 0}
+#probe{padding:18px 20px}
+#nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 14px}
+#nums div{border-top:2px solid var(--line);padding-top:6px}
+#nums dt{font-size:14px;color:var(--soft);line-height:1.25}
+#nums dd{margin:0;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.scopes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px}
+figure{margin:0}figcaption{font-size:14px;font-weight:600;margin-bottom:4px}
+figure canvas{width:100%;height:190px;display:block;background:var(--fill);border-radius:8px}
+footer{padding:20px;max-width:1500px;margin:auto;color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
+footer p{max-width:85ch;margin:0 0 8px}
+@media(max-width:900px){main{grid-template:auto/minmax(0,1fr)}#probe{order:1}aside{order:2;grid-row:auto;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}#stage{height:58vh}}
+@media(max-width:560px){.scopes{grid-template-columns:minmax(0,1fr)}#nums{grid-template-columns:1fr 1fr}#bar{width:46%}.seg button{padding:0 9px}}
+footer details{margin-top:12px}footer summary{cursor:pointer;font-weight:700}footer pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}footer details p{overflow-wrap:anywhere}
+</style></head><body>
+<header><p><a href="https://pint-lab.github.io/" style="color:inherit">PINT Lab</a></p><h1>TI field playground</h1><p>Place two electrode pairs, then drag the probe to see where their fields beat together.</p></header>
+<section id="lesson" hidden aria-live="polite"><div><h2 id="ltitle"></h2><p id="ltext"></p><div id="lprof" hidden></div><div id="lbars" hidden></div></div><div class="pre"><span id="lstep"></span><button id="back">Back</button><button id="next">Next</button><button id="quit">Leave lesson</button></div></section>
+<main>
+<div id="stage"><div id="load" role="status">Loading the head model</div><div id="tip"></div>
+ <div class="over" style="top:14px"><div class="seg" id="view" role="group" aria-label="Field shown"><button data-v="1">Field 1</button><button data-v="2">Field 2</button><button data-v="ti" aria-pressed="true">TI envelope</button></div>
+ <div class="seg" id="cut" role="group" aria-label="Slice direction"><button data-v="2" aria-pressed="true">Top</button><button data-v="1">Front</button><button data-v="0">Side</button><button data-v="s">Surface</button></div></div>
+ <div id="bar"><span id="barname"></span><i></i><div><span id="barmin">0</span><span id="barmax"></span></div><span id="bargrey" hidden>Grey: below the minimum</span></div>
+</div>
+<aside>
+ <section><h2>Lessons</h2><div class="pre"><button id="learn">Why not cross the pairs?</button><button id="learn2">How do you steer TI?</button><button id="learn3">How far apart should the pairs be?</button></div></section>
+ <section><h2>Try a montage</h2><div class="pre" id="presets"></div></section>
+ <section><h2>Electrodes and current</h2>
+  <div class="pair" style="--c:var(--one)"><h3>Pair 1</h3><div class="two"><label>From<select id="e0"></select></label><label>To<select id="e1"></select></label></div><div class="num"><label for="i1">Current</label><span><input type="number" id="i1n" min="0" max="10" step="0.1" aria-label="Pair 1 current in mA">mA</span><input type="range" id="i1" min="0" max="10" step="0.1"></div></div>
+  <div class="pair" style="--c:var(--two)"><h3>Pair 2</h3><div class="two"><label>From<select id="e2"></select></label><label>To<select id="e3"></select></label></div><div class="num"><label for="i2">Current</label><span><input type="number" id="i2n" min="0" max="10" step="0.1" aria-label="Pair 2 current in mA">mA</span><input type="range" id="i2" min="0" max="10" step="0.1"></div></div>
+  <label class="check"><input type="checkbox" id="lock">Keep the total current fixed, to steer</label>
+  <p class="hint">Click an electrode on the head to fill the highlighted box.</p></section>
+ <section><h2>Frequencies</h2><div class="num"><label for="fc">Pair 1 carrier</label><span><input type="number" id="fcn" min="500" max="32000" step="100" aria-label="Pair 1 carrier in Hz">Hz</span><input type="range" id="fc" min="500" max="32000" step="100"></div><div class="num"><label for="df">Beat frequency (Δf)</label><span><input type="number" id="dfn" min="0" max="200" step="1" aria-label="Beat frequency in Hz">Hz</span><input type="range" id="df" min="0" max="200" step="1"></div><p class="hint">In this model the carrier changes the waveform, not the field strength.</p></section>
+ <section><h2>Probe position</h2><label>Left to right <b id="p0v"></b><input type="range" id="p0" min="-72" max="72"></label><label>Back to front <b id="p1v"></b><input type="range" id="p1" min="-110" max="72"></label><label>Down to up <b id="p2v"></b><input type="range" id="p2" min="-68" max="84"></label><p class="hint">Turn the head and the slice turns to face you, so you can drag the probe from any side. It stops at the edge of the brain.</p></section>
+ <section><h2>Colours and markers</h2><label class="check"><input type="checkbox" id="spots" checked>Mark the TI hotspots</label><div class="seg" id="scale" role="group" aria-label="Colour scale"><button data-v="auto">Follow current</button><button data-v="rel">Relative to peak</button><button data-v="own">My own</button></div><div class="num"><label for="min">Minimum</label><span><input type="number" id="minn" min="0" max="6" step="0.05" aria-label="Colour scale minimum in V/m">V/m</span><input type="range" id="min" min="0" max="6" step="0.05"></div><div class="num"><label for="max">Maximum</label><span><input type="number" id="maxn" min="0.05" max="6" step="0.05" aria-label="Colour scale maximum in V/m">V/m</span><input type="range" id="max" min="0.05" max="6" step="0.05"></div><p class="hint">Anything below the minimum turns grey. "Relative to peak" shows only what is within 20% of the strongest point in view.</p></section>
+</aside>
+<section id="probe"><h2>At the probe</h2>
+ <dl id="nums"><div><dt>Field 1</dt><dd id="n1"></dd></div><div><dt>Field 2</dt><dd id="n2"></dd></div><div><dt>Angle between fields</dt><dd id="na"></dd></div><div><dt>TI modulation</dt><dd id="nm"></dd></div><div><dt>Modulation depth</dt><dd id="nd"></dd></div></dl>
+ <div class="scopes"><figure><figcaption id="cap1">Close-up</figcaption><canvas id="s1" role="img" aria-label="Close-up of the summed carrier waveform"></canvas></figure><figure><figcaption id="cap2">Two beats</figcaption><canvas id="s2" role="img" aria-label="Summed waveform and its envelope over two beats"></canvas></figure></div>
+ <h2 style="margin-top:18px">Which way is the probe pointing?</h2>
+ <div class="pre" id="dirs"><button data-d="best" aria-pressed="true">Strongest direction</button><button data-d="f1">Along field 1</button><button data-d="f2">Along field 2</button><button data-d="x">Left to right</button><button data-d="y">Front to back</button><button data-d="z">Up and down</button><button data-d="own">Choose angles</button></div>
+ <div class="two" id="angles" hidden style="margin-top:10px"><label>Turn <b id="azv"></b><input type="range" id="az" min="0" max="180" step="5"></label><label>Tilt <b id="tiv"></b><input type="range" id="ti" min="-90" max="90" step="5"></label></div>
+ <p class="hint" id="note"></p></section>
+</main>
+<footer><p><b>For learning, not for planning stimulation.</b> This is one template head with three tissue layers and no separate CSF, so field strengths are approximate. It shows electric fields, not whether neurons respond to them. The current range is wide so you can explore, and is not a guide to what is safe.</p><p>TI modulation is the envelope's peak-to-trough change along the probe. "Strongest direction" uses the direction where that is largest. Fields come from an MNE-Python EEG forward model, used in reverse, on the fsaverage template.</p><p>The steering lesson is based on <a href="https://www.nature.com/articles/s41593-023-01456-8" style="color:inherit">Violante et al. 2023</a>. Its electrodes, e1 to e4, are placed from the measurements given in the paper. The height of the plane above the eyebrow and the three hippocampus points are approximate.</p><details><summary>Licences and credits</summary>
+<p><b>Head template.</b> The head, skull and brain surfaces are based on the fsaverage template from FreeSurfer. They have been modified: simplified, compressed and combined with fields we calculated, so they are not the original FreeSurfer data. This tool is not endorsed by MGH or the FreeSurfer team.</p>
+<p>All or portions of this licensed product (such portions are the "Software") have been obtained under license from The General Hospital Corporation and are subject to the following terms and conditions:</p>
+<p><b>FreeSurfer Software License Agreement, Version 1.0, February 2011</b> (<a href="https://surfer.nmr.mgh.harvard.edu/fswiki/FreeSurferSoftwareLicense" style="color:inherit">source</a>)</p>
+<p><b>PART B. DOWNLOADING AGREEMENT</b></p>
+<p><b>License from MGH with Right to Sublicense (&quot;Software License&quot;)</b></p>
+<p>1. As used in this Software License, &quot;you&quot; means the individual downloading and/or using, reproducing, modifying, displaying and/or distributing the Software and the institution or entity which employs or is otherwise affiliated with such individual in connection therewith.  The General Hospital Corporation, Boston MA, USA (&quot;MGH&quot;) hereby grants you, with right to sublicense, with respect to MGH&#x27;s rights in the software, and data, if any, which is the subject of this Software License (collectively, the &quot;Software&quot;), a royalty-free, non-exclusive license to use, reproduce, make derivative works of, display and distribute the Software, provided that: (a) you accept and adhere to all of the terms and conditions of this Software License; (b) in connection with any copy of or sublicense of all or any portion of the Software, all of the terms and conditions in this Software License shall appear in and shall apply to such copy and such sublicense, including without limitation all source and executable forms and on any user documentation, prefaced with the following words: &quot;All or portions of this licensed product (such portions are the &quot;Software&quot;) have been obtained under license from The General Hospital Corporation and are subject to the following terms and conditions:&quot; (c) you preserve and maintain all applicable attributions, copyright notices and licenses included in or applicable to the Software; (d) modified versions of the Software must be clearly identified and marked as such, and must not be misrepresented as being the original Software; and (e) you consider making, but are under no obligation to make, the source code of any of your modifications to the Software freely available to others on an open source basis.</p>
+<p>2. The license granted in this Software License includes without limitation the right to (i) incorporate the Software into proprietary programs (subject to any restrictions applicable to such programs), (ii) add your own copyright statement to your modifications of the Software, and (iii) provide additional or different license terms and conditions in your sublicenses of modifications of the Software; provided that in each case your use, reproduction or distribution of such modifications otherwise complies with the conditions stated in this Software License.</p>
+<p>3. This Software License does not grant any rights with respect to third party software, except those rights that MGH has been authorized by a third party to grant to you, and accordingly you are solely responsible for (i) obtaining any permissions from third parties that you need to use, reproduce, make derivative works of, display and distribute the Software, and (ii) informing your sublicensees, including without limitation your end-users, of their obligations to secure any such required permissions.</p>
+<p>4. The Software has been designed for research purposes only and has not been reviewed or approved by the Food and Drug Administration or by any other agency. YOU ACKNOWLEDGE AND AGREE THAT CLINICAL APPLICATIONS ARE NEITHER RECOMMENDED NOR ADVISED. Any commercialization of the Software is at the sole risk of the party or parties engaged in such commercialization. You further agree to use, reproduce, make derivative works of, display and distribute the Software in compliance with all applicable governmental laws, regulations and orders, including without limitation those relating to export and import control.</p>
+<p>5. The Software is provided &quot;AS IS&quot; and neither MGH nor any contributor to the software (each a &quot;Contributor&quot;) shall have any obligation to provide maintenance, support, updates, enhancements or modifications thereto. MGH AND ALL CONTRIBUTORS SPECIFICALLY DISCLAIM ALL EXPRESS AND IMPLIED WARRANTIES OF ANY KIND INCLUDING, BUT NOT LIMITED TO, ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL MGH OR ANY CONTRIBUTOR BE LIABLE TO ANY PARTY FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY ARISING IN ANY WAY RELATED TO THE SOFTWARE, EVEN IF MGH OR ANY CONTRIBUTOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. TO THE MAXIMUM EXTENT NOT PROHIBITED BY LAW OR REGULATION, YOU FURTHER ASSUME ALL LIABILITY FOR YOUR USE, REPRODUCTION, MAKING OF DERIVATIVE WORKS, DISPLAY, LICENSE OR DISTRIBUTION OF THE SOFTWARE AND AGREE TO INDEMNIFY AND HOLD HARMLESS MGH AND ALL CONTRIBUTORS FROM AND AGAINST ANY AND ALL CLAIMS, SUITS, ACTIONS, DEMANDS AND JUDGMENTS ARISING THEREFROM.</p>
+<p>6. None of the names, logos or trademarks of MGH or any of MGH&#x27;s affiliates or any of the Contributors, or any funding agency, may be used to endorse or promote products produced in whole or in part by operation of the Software or derived from or based on the Software without specific prior written permission from the applicable party.</p>
+<p>7. Any use, reproduction or distribution of the Software which is not in accordance with this Software License shall automatically revoke all rights granted to you under this Software License and render Paragraphs 1 and 2 of this Software License null and void.</p>
+<p>8. This Software License does not grant any rights in or to any intellectual property owned by MGH or any Contributor except those rights expressly granted hereunder.</p>
+<p><b>PART C. MISCELLANEOUS</b></p>
+<p>This Agreement shall be governed by and construed in accordance with the laws of The Commonwealth of Massachusetts without regard to principles of conflicts of law. This Agreement shall supercede and replace any license terms that you may have agreed to previously with respect to FreeSurfer.</p>
+<p><b>Electrode positions and field calculation: MNE-Python</b></p><pre>Copyright 2011-2025 MNE-Python authors
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
+<p><b>3D display: three.js</b></p><pre>The MIT License
+
+Copyright © 2010-2021 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+</pre></details></footer>
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script src="app.js"></script>
+</body></html>

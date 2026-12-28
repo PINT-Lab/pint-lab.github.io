@@ -242,6 +242,21 @@
     .approach-link:hover { gap: 10px; }
     .approach-graphic { padding: 40px 36px; display: flex; align-items: center; justify-content: center; }
 
+    /* ── TOOLS ── */
+    .tools { padding: 52px 40px 0; }
+    .tool-card {
+      display: grid; grid-template-columns: 340px 1fr;
+      background: var(--surface); border: 1px solid var(--rule);
+      border-radius: 4px; overflow: hidden; color: inherit; text-decoration: none;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .tool-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+    .tool-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .tool-text { padding: 28px 30px; align-self: center; }
+    .tool-text .theme-title { font-size: 18px; }
+    .tool-text .theme-body { font-size: 14px; max-width: 560px; margin-bottom: 16px; }
+    .tool-card:hover .approach-link { gap: 10px; }
+
     /* ── PUBLICATIONS ── */
     .pubs { padding: 52px 40px; }
     .pub-row {
@@ -312,6 +327,9 @@
       .approach { grid-template-columns: 1fr; }
       .approach-text { border-right: none; border-bottom: 1px solid var(--rule); padding: 36px 24px; }
       .approach-graphic { padding: 32px 24px; }
+      .tools { padding: 40px 24px 0; }
+      .tool-card { grid-template-columns: 1fr; }
+      .tool-text { padding: 24px 22px; }
       .pubs { padding: 40px 24px; }
       .join-wrap { padding: 0 24px 40px; }
       .join { flex-direction: column; align-items: flex-start; }
@@ -337,6 +355,7 @@
     <div class="nav-links">
       <a href="#research">Research</a>
       <a href="#precision">Precision medicine</a>
+      <a href="#tools">Tools</a>
       <a href="#publications">Publications</a>
       <a href="#join" class="cta">Join the lab →</a>
     </div>
@@ -491,6 +510,20 @@
         <text x="130" y="186" text-anchor="middle" font-family="Syne,sans-serif" font-size="8" fill="#8c8c86">Parkinson's disease · Dementia</text>
       </svg>
     </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="tools anim-6" id="tools">
+    <div class="section-label">Tools</div>
+    <a class="tool-card" href="ti-playground/">
+      <img src="ti-playground/preview.jpg" width="840" height="630" alt="A 3D head with two electrode pairs over the motor cortex and the TI envelope coloured on the brain" />
+      <div class="tool-text">
+        <div class="theme-num" style="color:var(--teal);">Interactive · for learning</div>
+        <div class="theme-title">TI field playground</div>
+        <div class="theme-body">Place electrodes on a 3D head, see where temporal interference builds up, and watch the waveform at a probe you can move. Three short lessons cover crossed montages, steering, and how far apart the pairs should be. For teaching, not for planning stimulation.</div>
+        <span class="approach-link">Open the playground <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
   </section>
 
   <!-- PUBLICATIONS -->
