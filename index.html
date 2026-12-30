@@ -26,8 +26,8 @@
   <!-- Canonical -->
   <link rel="canonical" href="https://pint-lab.github.io/" />
 
-  <!-- Favicon placeholder — replace with your own -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f6e56'/><text x='16' y='22' text-anchor='middle' font-family='serif' font-size='18' fill='white'>P</text></svg>" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,7 +55,7 @@
       --serif:         'Source Serif 4', Georgia, serif;
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 
     body {
       font-family: var(--serif);
@@ -74,17 +74,16 @@
       border-bottom: 1px solid var(--rule);
     }
     .nav-brand {
-      padding: 16px 0;
-      font-family: var(--sans); font-size: 14px; font-weight: 600;
-      color: var(--ink); display: flex; align-items: center; gap: 10px;
+      padding: 8px 0; display: flex; align-items: center;
       text-decoration: none;
     }
-    .nav-brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
-    .nav-links { display: flex; }
+    .nav-brand img { display: block; height: 48px; width: auto; }
+    .nav-links { display: flex; align-self: stretch; }
     .nav-links a {
       font-family: var(--sans); font-size: 11px; font-weight: 500;
       letter-spacing: 0.05em; color: var(--ink-muted);
       text-decoration: none; padding: 20px 16px;
+      display: flex; align-items: center;
       border-left: 1px solid var(--rule);
       transition: color 0.15s;
     }
@@ -136,7 +135,7 @@
       letter-spacing: 0.03em; line-height: 1.6; margin-bottom: 14px;
     }
     .hero-pi-stats {
-      display: grid; grid-template-columns: repeat(3,1fr);
+      display: grid; grid-template-columns: repeat(2,1fr);
       border-top: 1px solid var(--rule); padding-top: 14px;
     }
     .pi-stat { text-align: center; }
@@ -176,7 +175,7 @@
 
     /* ── FOUR P's ── */
     .four-ps { background: var(--ink); padding: 56px 40px; }
-    .four-ps .section-label { color: rgba(255,255,255,0.35); }
+    .four-ps .section-label { color: rgba(255,255,255,0.65); }
     .four-ps .section-label::after { background: rgba(255,255,255,0.12); }
     .four-ps-intro {
       display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
@@ -187,7 +186,7 @@
       color: #fff; line-height: 1.2; letter-spacing: -0.01em;
     }
     .four-ps-h2 span { color: var(--teal-mid); }
-    .four-ps-lead { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.8; }
+    .four-ps-lead { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.8); line-height: 1.8; }
     .ps-grid {
       display: grid; grid-template-columns: repeat(4,1fr);
       gap: 1px; background: rgba(255,255,255,0.08);
@@ -207,14 +206,14 @@
       padding: 3px 10px; border-radius: 2px; margin-bottom: 14px;
     }
     .p-title { font-family: var(--sans); font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 10px; line-height: 1.25; }
-    .p-body { font-size: 12.5px; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 16px; }
+    .p-body { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 16px; }
     .p-example {
-      font-family: var(--sans); font-size: 10px; font-weight: 500;
-      color: rgba(255,255,255,0.3); letter-spacing: 0.03em;
+      font-family: var(--sans); font-size: 11px; font-weight: 500;
+      color: rgba(255,255,255,0.7); letter-spacing: 0.03em;
       border-top: 1px solid rgba(255,255,255,0.08);
       padding-top: 12px; line-height: 1.6;
     }
-    .p-example strong { color: rgba(255,255,255,0.55); font-weight: 600; }
+    .p-example strong { color: rgba(255,255,255,0.9); font-weight: 600; }
     .p-predictive   .p-letter { color: var(--teal-mid); }
     .p-predictive   .p-badge  { background: rgba(29,158,117,0.15); color: var(--teal-mid); }
     .p-preventive   .p-letter { color: #378add; }
@@ -242,6 +241,24 @@
     .approach-link:hover { gap: 10px; }
     .approach-graphic { padding: 40px 36px; display: flex; align-items: center; justify-content: center; }
 
+    /* ── TEAM ── */
+    .team { padding: 52px 40px 0; }
+    .team-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .team-card {
+      display: flex; align-items: center; gap: 22px;
+      background: var(--surface); border: 1px solid var(--rule);
+      padding: 24px 22px; border-radius: 4px;
+    }
+    .team-photo {
+      width: 96px; height: 96px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--teal-light); color: var(--teal);
+      font-family: var(--sans); font-size: 26px; font-weight: 600;
+    }
+    .team-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .team-name { font-family: var(--sans); font-size: 16px; font-weight: 600; }
+    .team-role { font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--teal); margin: 2px 0 8px; }
+
     /* ── TOOLS ── */
     .tools { padding: 52px 40px 0; }
     .tool-card {
@@ -263,16 +280,17 @@
       display: grid; grid-template-columns: 44px 1fr auto;
       gap: 0 20px; padding: 16px 0; border-bottom: 1px solid var(--rule);
       align-items: start; transition: background 0.12s;
+      color: inherit; text-decoration: none;
     }
     .pub-row:hover { background: rgba(15,110,86,0.03); margin: 0 -8px; padding: 16px 8px; }
     .pub-year { font-family: var(--sans); font-size: 10.5px; color: var(--ink-muted); font-weight: 500; padding-top: 3px; }
     .pub-title { font-size: 14px; color: var(--ink); line-height: 1.5; margin-bottom: 3px; }
     .pub-meta { font-family: var(--sans); font-size: 10.5px; color: var(--ink-muted); }
     .pub-meta .j { color: var(--teal); }
-    .pub-arrow { font-family: var(--sans); font-size: 14px; color: var(--rule); padding-top: 2px; transition: color 0.15s; }
+    .pub-arrow { font-family: var(--sans); font-size: 14px; color: var(--ink-muted); padding-top: 2px; transition: color 0.15s; }
     .pub-row:hover .pub-arrow { color: var(--teal); }
 
-    /* ── JOIN ── */
+    /* ── CONTACT ── */
     .join-wrap { padding: 0 40px 52px; }
     .join {
       background: var(--teal); padding: 32px 36px; border-radius: 4px;
@@ -296,6 +314,7 @@
       background: var(--surface); flex-wrap: wrap; gap: 12px;
     }
     .footer-brand { font-family: var(--sans); font-size: 11px; font-weight: 600; color: var(--ink-muted); }
+    .footer-brand img { display: block; height: 84px; width: auto; margin: 0 0 8px -4px; }
     .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
     .footer-links a { font-family: var(--sans); font-size: 10px; color: var(--ink-muted); text-decoration: none; transition: color 0.15s; }
     .footer-links a:hover { color: var(--teal); }
@@ -314,7 +333,7 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       .nav-links { display: none; }
-      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 53px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--rule); z-index: 99; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--rule); z-index: 99; }
       .nav-links.open a { border-left: none; border-top: 1px solid var(--rule); padding: 14px 40px; }
       .nav-toggle { display: block; }
       .hero { grid-template-columns: 1fr; padding: 40px 24px 36px; gap: 32px; }
@@ -327,6 +346,8 @@
       .approach { grid-template-columns: 1fr; }
       .approach-text { border-right: none; border-bottom: 1px solid var(--rule); padding: 36px 24px; }
       .approach-graphic { padding: 32px 24px; }
+      .team { padding: 40px 24px 0; }
+      .team-grid { grid-template-columns: 1fr; }
       .tools { padding: 40px 24px 0; }
       .tool-card { grid-template-columns: 1fr; }
       .tool-text { padding: 24px 22px; }
@@ -338,7 +359,6 @@
     }
     @media (max-width: 540px) {
       .ps-grid { grid-template-columns: 1fr; }
-      .hero-pi-stats { grid-template-columns: repeat(3,1fr); }
       .four-ps-h2 { font-size: 22px; }
     }
   </style>
@@ -348,16 +368,17 @@
 
   <!-- NAV -->
   <nav class="nav anim-1">
-    <a class="nav-brand" href="#"><div class="nav-brand-dot"></div>PINT Lab</a>
-    <button class="nav-toggle" aria-label="Toggle navigation" onclick="this.nextElementSibling.classList.toggle('open')">
+    <a class="nav-brand" href="#"><img src="images/pint-lab-logo-compact.svg" width="338" height="206" alt="PINT Lab" /></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.nextElementSibling.classList.toggle('open'))">
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links">
       <a href="#research">Research</a>
       <a href="#precision">Precision medicine</a>
+      <a href="#team">Team</a>
       <a href="#tools">Tools</a>
       <a href="#publications">Publications</a>
-      <a href="#join" class="cta">Join the lab →</a>
+      <a href="#contact" class="cta">Contact →</a>
     </div>
   </nav>
 
@@ -387,7 +408,6 @@
         <div class="hero-pi-stats">
           <div class="pi-stat"><div class="pi-stat-num">8+</div><div class="pi-stat-lbl">Years PD research</div></div>
           <div class="pi-stat"><div class="pi-stat-num">3</div><div class="pi-stat-lbl">Grants held</div></div>
-          <div class="pi-stat"><div class="pi-stat-num">2</div><div class="pi-stat-lbl">Open positions</div></div>
         </div>
       </div>
       <div class="hero-news">
@@ -512,6 +532,29 @@
     </div>
   </section>
 
+  <!-- TEAM: to add a photo, replace the initials in .team-photo with <img src="images/name.jpg" alt="Name" /> -->
+  <section class="team anim-6" id="team">
+    <div class="section-label">Team</div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-photo" aria-hidden="true">ER</div>
+        <div>
+          <div class="team-name">Dr Edward Rhodes</div>
+          <div class="team-role">Principal investigator</div>
+          <div class="theme-body">Lecturer in Cognitive Neuroscience at the University of Liverpool. Formerly at the UK DRI and Imperial College London.</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo" aria-hidden="true">MD</div>
+        <div>
+          <div class="team-name">Mollie Diggett</div>
+          <div class="team-role">PhD student</div>
+          <div class="theme-body">Joined the lab in October 2026.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- TOOLS -->
   <section class="tools anim-6" id="tools">
     <div class="section-label">Tools</div>
@@ -530,40 +573,40 @@
   <section class="pubs anim-6" id="publications">
     <div class="section-label">Selected publications</div>
 
-    <div class="pub-row">
+    <a class="pub-row" href="https://doi.org/10.64898/2026.10.13.757892" target="_blank" rel="noopener">
       <div class="pub-year">2026</div>
       <div>
         <div class="pub-title">Artefact-free EEG during temporal interference stimulation reveals phase-specific modulation of the human visual cortex</div>
         <div class="pub-meta">Rhodes E et al. &nbsp;·&nbsp; <span class="j">BioRxiv</span> · preprint</div>
       </div>
       <div class="pub-arrow" aria-hidden="true">→</div>
-    </div>
+    </a>
 
-    <div class="pub-row">
+    <a class="pub-row" href="https://doi.org/10.1038/s41593-023-01456-8" target="_blank" rel="noopener">
       <div class="pub-year">2023</div>
       <div>
-        <div class="pub-title">Non-invasive temporal interference stimulation of the human hippocampus</div>
+        <div class="pub-title">Non-invasive temporal interference electrical stimulation of the human hippocampus</div>
         <div class="pub-meta">Violante IR, Alania K, Cassara AM, Neufeld E, Rhodes E et al. &nbsp;·&nbsp; <span class="j">Nature Neuroscience</span> 26, 1994–2004</div>
       </div>
       <div class="pub-arrow" aria-hidden="true">→</div>
-    </div>   
+    </a>   
 
-    <div class="pub-row">
+    <a class="pub-row" href="https://doi.org/10.1016/j.brs.2022.08.022" target="_blank" rel="noopener">
       <div class="pub-year">2022</div>
       <div>
         <div class="pub-title">Transcranial ultrasound stimulation to human middle temporal complex improves visual motion detection and modulates electrophysiological responses</div>
         <div class="pub-meta">Butler CR, Rhodes E et al. &nbsp;·&nbsp; <span class="j">Brain Stimulation</span> 15(5), 1236-1245</div>
       </div>
       <div class="pub-arrow" aria-hidden="true">→</div>
-    </div>
+    </a>
   </section>
 
-  <!-- JOIN -->
-  <div class="join-wrap anim-7" id="join">
+  <!-- CONTACT -->
+  <div class="join-wrap anim-7" id="contact">
     <div class="join">
       <div>
-        <div class="join-h3">Join the lab</div>
-        <div class="join-sub">PhD projects in TI stimulation, EEG signal processing, and clinical translation. Enquiries welcome.</div>
+        <div class="join-h3">Contact the lab</div>
+        <div class="join-sub">Questions about our research in TI stimulation, EEG signal processing, and clinical translation are welcome.</div>
       </div>
       <a class="join-btn" href="mailto:edward.rhodes@liverpool.ac.uk">GET IN TOUCH</a>
     </div>
@@ -571,7 +614,10 @@
 
   <!-- FOOTER -->
   <footer>
-    <div class="footer-brand">PINT Lab · Personalised Interventions as Neurological Treatment · University of Liverpool · 2026</div>
+    <div class="footer-brand">
+      <img src="images/pint-lab-logo-wide.svg" width="995" height="432" alt="PINT Lab: Personalised Interventions as Neurological Treatment" />
+      University of Liverpool · 2026
+    </div>
     <div class="footer-links">
       <a href="https://scholar.google.com/citations?user=gmxR6kYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
       <a href="https://orcid.org/0000-0001-5137-6313" target="_blank" rel="noopener">ORCID</a>
@@ -579,5 +625,13 @@
     </div>
   </footer>
 
+  <script>
+    // Close the phone menu after a link in it is tapped
+    document.querySelector('.nav-links').addEventListener('click', function (e) {
+      if (!e.target.closest('a')) return;
+      this.classList.remove('open');
+      document.querySelector('.nav-toggle').setAttribute('aria-expanded', 'false');
+    });
+  </script>
 </body>
 </html>
